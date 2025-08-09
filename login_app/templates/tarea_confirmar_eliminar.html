@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliminar Tarea</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .confirm-container {
+      background: #1e1e2f;
+      padding: 40px 50px;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px rgba(118, 75, 162, 0.6);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      margin: 10px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-cancelar {
+      background: #6b7280;
+      color: white;
+      text-decoration: none;
+    }
+
+    .btn-eliminar {
+      background: #ef4444;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="confirm-container">
+    <h2>¿Estás seguro que deseas eliminar esta tarea?</h2>
+    <p><strong>{{ tarea.titulo }}</strong></p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-eliminar">Sí, eliminar</button>
+      <a href="{% url 'tareas' %}" class="btn btn-cancelar">Cancelar</a>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% block content %}
+<h1>{{ accion }} Categoría</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">{{ accion }}</button>
+</form>
+<a href="{% url 'lista_categorias' %}">Cancelar</a>
+{% endblock %}

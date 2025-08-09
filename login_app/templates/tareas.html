@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mis Tareas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      color: #f3f4f6;
+      padding-top: 80px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #1e1e2f;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #cbd5e1;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .btn-logout {
+      background: #f87171;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-logout:hover {
+      background: #fb7185;
+      box-shadow: 0 0 12px #f87171;
+      color: #1e1e2f;
+    }
+
+    /* LISTA DE TAREAS */
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .task-card {
+      background: #1e1e2f;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .task-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .task-category {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .task-status.completed {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .task-status.pending {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-top: 20px;
+    }
+
+    a {
+      cursor: pointer;
+    }
+
+    @media(max-width: 600px) {
+      .task-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .nav-links {
+        gap: 12px;
+      }
+    }
+
+  .btn-new {
+  display: inline-block;
+  background: #60a5fa;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.btn-new:hover {
+  background: #3b82f6;
+  box-shadow: 0 0 10px #60a5fa;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">Mis Tareas</a>
+    <div class="nav-links">
+      <a href="{% url 'lista_categorias' %}" class="nav-link">Categorías</a>
+      <a href="{% url 'tareas' %}" class="nav-link">Tareas</a>
+      <a href="{% url 'logout' %}" class="btn-logout">Cerrar sesión</a>
+    </div>
+  </nav>
+
+ <!-- Contenido -->
+<div class="container" role="main" aria-label="Lista de tareas">
+  <a href="{% url 'crear_tarea' %}" class="btn-new">+ Nueva Tarea</a>
+
+  {% if tareas %}
+    {% for tarea in tareas %}
+      <article class="task-card" role="listitem" tabindex="0" aria-label="Tarea {{ tarea.titulo }}">
+        <div>
+          <h2 class="task-title">{{ tarea.titulo }}</h2>
+          <p class="task-category">{{ tarea.categoria.nombre }}</p>
+        </div>
+        <div>
+          {% if tarea.completada %}
+          <div class="task-status completed">✔ Completada</div>
+          {% else %}
+          <div class="task-status pending">⏳ Pendiente</div>
+          {% endif %}
+          <div style="margin-top: 8px;">
+            <a href="{% url 'editar_tarea' tarea.id %}" style="color: #60a5fa; margin-right: 10px;">Editar</a>
+            <a href="{% url 'eliminar_tarea' tarea.id %}" style="color: #f87171;">Eliminar</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">No tienes tareas pendientes.</div>
+  {% endif %}
+</div>
+
+</body>
+</html>
